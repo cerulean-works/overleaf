@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Only the newest commit is built: a push cancels the run still building an older one.
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    uses: cerulean-works/.github/.github/workflows/release.yml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      app: overleaf
+      images: |
+        - name: overleaf
+          context: .
+          file: server-ce/Dockerfile
+          target: community
